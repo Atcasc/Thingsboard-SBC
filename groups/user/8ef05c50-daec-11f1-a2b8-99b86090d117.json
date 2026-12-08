@@ -1,0 +1,121 @@
+{
+  "entityType" : "ENTITY_GROUP",
+  "entity" : {
+    "additionalInfo" : null,
+    "configuration" : {
+      "columns" : [ {
+        "type" : "ENTITY_FIELD",
+        "key" : "created_time",
+        "sortOrder" : "DESC"
+      }, {
+        "type" : "ENTITY_FIELD",
+        "key" : "first_name",
+        "sortOrder" : "NONE"
+      }, {
+        "type" : "ENTITY_FIELD",
+        "key" : "last_name",
+        "sortOrder" : "NONE"
+      }, {
+        "type" : "ENTITY_FIELD",
+        "key" : "email",
+        "sortOrder" : "NONE"
+      } ],
+      "settings" : { },
+      "actions" : { }
+    },
+    "edgeGroupAll" : false,
+    "externalId" : null,
+    "groupAll" : true,
+    "id" : {
+      "entityType" : "ENTITY_GROUP",
+      "id" : "8ef05c50-daec-11f1-a2b8-99b86090d117"
+    },
+    "name" : "All",
+    "ownerId" : {
+      "entityType" : "TENANT",
+      "id" : "8ee5d500-daec-11f1-a2b8-99b86090d117"
+    },
+    "type" : "USER"
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  },
+  "groupEntities" : true,
+  "permissions" : [ {
+    "entityGroupId" : {
+      "entityType" : "ENTITY_GROUP",
+      "id" : "f7bcbcb0-e799-11f1-a149-ef0da579dd49"
+    },
+    "entityGroupType" : "DASHBOARD",
+    "roleId" : {
+      "entityType" : "ROLE",
+      "id" : "f7c82e60-e799-11f1-bad3-1d251350e257"
+    },
+    "tenantId" : {
+      "entityType" : "TENANT",
+      "id" : "8ee5d500-daec-11f1-a2b8-99b86090d117"
+    },
+    "userGroupId" : {
+      "entityType" : "ENTITY_GROUP",
+      "id" : "8ef05c50-daec-11f1-a2b8-99b86090d117"
+    },
+    "createdTime" : 1795606878340,
+    "id" : {
+      "entityType" : "GROUP_PERMISSION",
+      "id" : "20e6e440-e8c5-11f1-bf0c-b971e756f4e3"
+    },
+    "name" : "GROUP_[8ef05c50-daec-11f1-a2b8-99b86090d117]_[f7c82e60-e799-11f1-bad3-1d251350e257]_[f7bcbcb0-e799-11f1-a149-ef0da579dd49]_[DASHBOARD]",
+    "public" : false
+  }, {
+    "entityGroupId" : {
+      "entityType" : "ENTITY_GROUP",
+      "id" : "f7bcbcb0-e799-11f1-a149-ef0da579dd49"
+    },
+    "entityGroupType" : "DASHBOARD",
+    "roleId" : {
+      "entityType" : "ROLE",
+      "id" : "f7c82e60-e799-11f1-bad3-1d251350e257"
+    },
+    "tenantId" : {
+      "entityType" : "TENANT",
+      "id" : "8ee5d500-daec-11f1-a2b8-99b86090d117"
+    },
+    "userGroupId" : {
+      "entityType" : "ENTITY_GROUP",
+      "id" : "8ef05c50-daec-11f1-a2b8-99b86090d117"
+    },
+    "createdTime" : 1795478790561,
+    "id" : {
+      "entityType" : "GROUP_PERMISSION",
+      "id" : "e6a2e110-e79a-11f1-a149-ef0da579dd49"
+    },
+    "name" : "GROUP_[8ef05c50-daec-11f1-a2b8-99b86090d117]_[f7c82e60-e799-11f1-bad3-1d251350e257]_[f7bcbcb0-e799-11f1-a149-ef0da579dd49]_[DASHBOARD]",
+    "public" : false
+  }, {
+    "entityGroupId" : {
+      "entityType" : "ENTITY_GROUP",
+      "id" : "f7bcbcb0-e799-11f1-a149-ef0da579dd49"
+    },
+    "entityGroupType" : "DASHBOARD",
+    "roleId" : {
+      "entityType" : "ROLE",
+      "id" : "f7c82e60-e799-11f1-bad3-1d251350e257"
+    },
+    "tenantId" : {
+      "entityType" : "TENANT",
+      "id" : "8ee5d500-daec-11f1-a2b8-99b86090d117"
+    },
+    "userGroupId" : {
+      "entityType" : "ENTITY_GROUP",
+      "id" : "8ef05c50-daec-11f1-a2b8-99b86090d117"
+    },
+    "createdTime" : 1795478389838,
+    "id" : {
+      "entityType" : "GROUP_PERMISSION",
+      "id" : "f7c966e0-e799-11f1-bad3-1d251350e257"
+    },
+    "name" : "GROUP_[8ef05c50-daec-11f1-a2b8-99b86090d117]_[f7c82e60-e799-11f1-bad3-1d251350e257]_[f7bcbcb0-e799-11f1-a149-ef0da579dd49]_[DASHBOARD]",
+    "public" : false
+  } ]
+}

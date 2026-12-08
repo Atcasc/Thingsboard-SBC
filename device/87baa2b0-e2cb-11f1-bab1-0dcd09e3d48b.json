@@ -1,0 +1,137 @@
+{
+  "entityType" : "DEVICE",
+  "entity" : {
+    "additionalInfo" : {
+      "gateway" : false,
+      "overwriteActivityTime" : false,
+      "description" : ""
+    },
+    "customerId" : {
+      "entityType" : "CUSTOMER",
+      "id" : "13814000-1dd2-11b2-8080-808080808080"
+    },
+    "deviceData" : {
+      "configuration" : {
+        "type" : "DEFAULT",
+        "type" : "DEFAULT"
+      },
+      "transportConfiguration" : {
+        "type" : "DEFAULT"
+      }
+    },
+    "deviceProfileId" : {
+      "entityType" : "DEVICE_PROFILE",
+      "id" : "8ef4a210-daec-11f1-a2b8-99b86090d117"
+    },
+    "externalId" : null,
+    "firmwareId" : null,
+    "id" : {
+      "entityType" : "DEVICE",
+      "id" : "87baa2b0-e2cb-11f1-bab1-0dcd09e3d48b"
+    },
+    "label" : "pastillero",
+    "name" : "VITAL_WROOM_Pastillero",
+    "ownerId" : null,
+    "softwareId" : null,
+    "type" : "default"
+  },
+  "credentials" : {
+    "credentialsId" : "lbd7rzrsd1v6szof72l3",
+    "credentialsType" : "ACCESS_TOKEN",
+    "credentialsValue" : null
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ {
+      "booleanValue" : false,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "active",
+      "lastUpdateTs" : 1796254866500,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "hora_toma_2",
+      "lastUpdateTs" : 1795294872522,
+      "longValue" : null,
+      "strValue" : "22:00"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "inactivityAlarmTime",
+      "lastUpdateTs" : 1796254866487,
+      "longValue" : 1796254866486,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastActivityTime",
+      "lastUpdateTs" : 1796254237809,
+      "longValue" : 1796254236312,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastConnectTime",
+      "lastUpdateTs" : 1796253994573,
+      "longValue" : 1796253994573,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastDisconnectTime",
+      "lastUpdateTs" : 1796254536846,
+      "longValue" : 1796254536846,
+      "strValue" : null
+    } ],
+    "SHARED_SCOPE" : [ {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "dosis",
+      "lastUpdateTs" : 1794951489161,
+      "longValue" : null,
+      "strValue" : "1,2,1"
+    }, {
+      "booleanValue" : false,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "forzar_ota",
+      "lastUpdateTs" : 1795282867359,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "horarios",
+      "lastUpdateTs" : 1795603108493,
+      "longValue" : null,
+      "strValue" : "08:00;14:00;21:00"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "targetFwURL",
+      "lastUpdateTs" : 1796324527866,
+      "longValue" : null,
+      "strValue" : "https://gitlab.etsisi.upm.es/bu0045/vital-wroom-ota/pastillero/nodo_pastillero.bin"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "targetFwVer",
+      "lastUpdateTs" : 1794951521948,
+      "longValue" : null,
+      "strValue" : "v1"
+    } ]
+  },
+  "calculatedFields" : [ ]
+}

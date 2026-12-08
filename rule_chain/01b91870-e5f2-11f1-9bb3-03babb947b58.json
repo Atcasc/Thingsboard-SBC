@@ -1,0 +1,921 @@
+{
+  "entityType" : "RULE_CHAIN",
+  "entity" : {
+    "additionalInfo" : {
+      "description" : ""
+    },
+    "configuration" : null,
+    "debugMode" : false,
+    "externalId" : null,
+    "firstRuleNodeId" : {
+      "entityType" : "RULE_NODE",
+      "id" : "01c28e53-e5f2-11f1-9bb3-03babb947b58"
+    },
+    "id" : {
+      "entityType" : "RULE_CHAIN",
+      "id" : "01b91870-e5f2-11f1-9bb3-03babb947b58"
+    },
+    "name" : "Cadena Alertas Leves",
+    "root" : false,
+    "type" : "CORE"
+  },
+  "metaData" : {
+    "connections" : [ {
+      "fromIndex" : 0,
+      "toIndex" : 22,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 1,
+      "toIndex" : 13,
+      "type" : "True"
+    }, {
+      "fromIndex" : 2,
+      "toIndex" : 8,
+      "type" : "True"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 1,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 2,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 4,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 5,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 6,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 7,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 14,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 16,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 18,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 20,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 4,
+      "toIndex" : 9,
+      "type" : "True"
+    }, {
+      "fromIndex" : 5,
+      "toIndex" : 10,
+      "type" : "True"
+    }, {
+      "fromIndex" : 6,
+      "toIndex" : 11,
+      "type" : "True"
+    }, {
+      "fromIndex" : 7,
+      "toIndex" : 12,
+      "type" : "True"
+    }, {
+      "fromIndex" : 8,
+      "toIndex" : 0,
+      "type" : "Created"
+    }, {
+      "fromIndex" : 8,
+      "toIndex" : 0,
+      "type" : "Updated"
+    }, {
+      "fromIndex" : 9,
+      "toIndex" : 0,
+      "type" : "Created"
+    }, {
+      "fromIndex" : 9,
+      "toIndex" : 0,
+      "type" : "Updated"
+    }, {
+      "fromIndex" : 10,
+      "toIndex" : 0,
+      "type" : "Created"
+    }, {
+      "fromIndex" : 10,
+      "toIndex" : 0,
+      "type" : "Updated"
+    }, {
+      "fromIndex" : 11,
+      "toIndex" : 0,
+      "type" : "Created"
+    }, {
+      "fromIndex" : 11,
+      "toIndex" : 0,
+      "type" : "Updated"
+    }, {
+      "fromIndex" : 12,
+      "toIndex" : 0,
+      "type" : "Created"
+    }, {
+      "fromIndex" : 12,
+      "toIndex" : 0,
+      "type" : "Updated"
+    }, {
+      "fromIndex" : 13,
+      "toIndex" : 0,
+      "type" : "Created"
+    }, {
+      "fromIndex" : 13,
+      "toIndex" : 0,
+      "type" : "Updated"
+    }, {
+      "fromIndex" : 14,
+      "toIndex" : 15,
+      "type" : "True"
+    }, {
+      "fromIndex" : 15,
+      "toIndex" : 0,
+      "type" : "Created"
+    }, {
+      "fromIndex" : 15,
+      "toIndex" : 0,
+      "type" : "Updated"
+    }, {
+      "fromIndex" : 16,
+      "toIndex" : 17,
+      "type" : "True"
+    }, {
+      "fromIndex" : 17,
+      "toIndex" : 0,
+      "type" : "Created"
+    }, {
+      "fromIndex" : 17,
+      "toIndex" : 0,
+      "type" : "Updated"
+    }, {
+      "fromIndex" : 18,
+      "toIndex" : 19,
+      "type" : "True"
+    }, {
+      "fromIndex" : 19,
+      "toIndex" : 0,
+      "type" : "Created"
+    }, {
+      "fromIndex" : 19,
+      "toIndex" : 0,
+      "type" : "Updated"
+    }, {
+      "fromIndex" : 20,
+      "toIndex" : 21,
+      "type" : "True"
+    }, {
+      "fromIndex" : 21,
+      "toIndex" : 0,
+      "type" : "Created"
+    }, {
+      "fromIndex" : 21,
+      "toIndex" : 0,
+      "type" : "Updated"
+    } ],
+    "firstNodeIndex" : 3,
+    "nodes" : [ {
+      "additionalInfo" : {
+        "description" : "Formatea el mensaje leyendo el tipo de alarma creada/actualizada",
+        "layoutX" : 1924,
+        "layoutY" : 484
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "var data = (msg.details && Object.keys(msg.details).length > 0) ? msg.details : {};\r\nvar dispositivo = metadata.deviceName ? metadata.deviceName : \"VITAL-WROOM\";\r\nvar tipoAlarma = msg.type ? msg.type : \"Aviso Leve\";\r\nvar t = tipoAlarma.toLowerCase();\r\n\r\nvar detalle = \"\";\r\n\r\nif (t.indexOf(\"grifo\") !== -1) {\r\n    detalle = \"🚰 Posible grifo abierto detectado en el baño.\";\r\n} else if (t.indexOf(\"dosis\") !== -1) {\r\n    detalle = \"📦 Quedan pocas dosis en el pastillero\" + (data.dosis_restantes !== undefined ? \": <b>\" + data.dosis_restantes + \"</b>\" : \"\") + \" (reponer pronto).\";\r\n} else if (t.indexOf(\"temp\") !== -1) {\r\n    detalle = \"🌡️ Temperatura fuera de rango\" + (data.temperatura !== undefined ? \": <b>\" + data.temperatura + \" °C</b>.\" : \".\");\r\n} else if (t.indexOf(\"humedad\") !== -1) {\r\n    detalle = \"💧 Humedad fuera de rango\" + (data.humedad !== undefined ? \": <b>\" + data.humedad + \" %</b>.\" : \".\");\r\n} else if (t.indexOf(\"co2\") !== -1) {\r\n    detalle = \"💨 Nivel de CO2 elevado\" + (data.co2 !== undefined ? \": <b>\" + data.co2 + \"</b>.\" : \".\");\r\n} else if (t.indexOf(\"puerta\") !== -1) {\r\n    detalle = \"🔋 Batería baja en Nodo Puerta\" + (data.bateria_puerta !== undefined ? \": <b>\" + data.bateria_puerta + \" %</b>.\" : \".\");\r\n} else if (t.indexOf(\"caida\") !== -1 || t.indexOf(\"caída\") !== -1) {\r\n    detalle = \"🔋 Batería baja en Nodo Caídas\" + (data.bateria_caidas !== undefined ? \": <b>\" + data.bateria_caidas + \" %</b>.\" : \".\");\r\n} else if (t.indexOf(\"pastill\") !== -1) {\r\n    detalle = \"🔋 Batería baja en Nodo Pastillero\" + (data.bateria_pastillero !== undefined ? \": <b>\" + data.bateria_pastillero + \" %</b>.\" : \".\");\r\n} else {\r\n    detalle = \"ℹ️ Revisar el estado del dispositivo en el Dashboard.\";\r\n}\r\n\r\nvar texto = \"⚠️ <b>AVISO LEVE (WARNING)</b> ⚠️\\n\" +\r\n            \"📍 Nodo: <b>\" + dispositivo + \"</b>\\n\" +\r\n            \"🔔 Evento: <b>\" + tipoAlarma + \"</b>\\n\" +\r\n            detalle;\r\n\r\nreturn {\r\n    msg: {\r\n        chat_id: 6699920828,\r\n        text: texto,\r\n        parse_mode: \"HTML\"\r\n    },\r\n    metadata: metadata,\r\n    msgType: msgType\r\n};",
+        "tbelScript" : "var texto = \"🚨 *ALARMA GRAVE (CRITICAL) - VWRM* 🚨\\n\\n\";\nvar tipo = msg.type;\n\nif (tipo == \"Caída Detectada\") {\n    texto += \"⚠️ *[Nodo 4]* ¡Caída e inmovilidad detectada!\\n\";\n} else if (tipo == \"Inundación Baño\") {\n    texto += \"🌊 *[Nodo 2]* ¡INUNDACIÓN en el baño superando umbral crítico!\\n\";\n} else if (tipo == \"Puerta Abierta Noche\") {\n    texto += \"🚪 *[Nodo 5]* ¡Salida NO programada en horario nocturno (00:00-07:00)!\\n\";\n} else if (tipo == \"Ambiente Crítico\") {\n    var temp = (msg.details != null && msg.details.temperatura != null) ? msg.details.temperatura : \"N/A\";\n    var co2 = (msg.details != null && msg.details.co2 != null) ? msg.details.co2 : \"N/A\";\n    texto += \"🌡️ *[Nodo 1]* Condiciones INHABITABLES (Temp: \" + temp + \"°C, CO2: \" + co2 + \" ppm).\\n\";\n} else if (tipo == \"Auxilio por Voz\") {\n    var cmd = (msg.details != null && msg.details.comando != null) ? msg.details.comando : \"AUXILIO\";\n    texto += \"🗣️ *[Nodo 6]* ¡Petición de AUXILIO POR VOZ (\" + cmd + \")!\\n\";\n} else if (tipo == \"Medicación Omitida\") {\n    texto += \"💊 *[Nodo 3]* ¡Medicación Crítica OMITIDA (>30 min sin recoger)!\\n\";\n} else {\n    texto += \"❗ Alerta desconocida: \" + tipo + \"\\n\";\n}\n\nreturn {\n    msg: {\n        chat_id: \"TU_CHAT_ID\",\n        text: texto,\n        parse_mode: \"Markdown\"\n    },\n    metadata: metadata,\n    msgType: msgType\n};"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c28e50-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Alarma Leve",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 681,
+        "layoutY" : 263
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "var w2_grifo = (msg.grifo === true || msg.grifo === 1) && !msg.inundacion;\r\n\r\n\r\nreturn w2_grifo;",
+        "tbelScript" : "var c2_inundacion = (msg.inundacion === true || msg.inundacion === 1);\r\n\r\nreturn c2_inundacion;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c28e51-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Filtro Grifo",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 699,
+        "layoutY" : 353
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "var c4_TemperaturaCritica = (msg.temperatura > 25);\r\n\r\nreturn c4_TemperaturaCritica;",
+        "tbelScript" : "var c4_TemperaturaCritica = (msg.temperatura > 25);\r\n\r\nreturn c4_TemperaturaCritica;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c28e52-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Filtro Temperatura Muy Alta",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 222,
+        "layoutY" : 454
+      },
+      "configuration" : {
+        "version" : 0
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c28e53-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Distribuidor Telemetria",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbMsgTypeSwitchNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 720,
+        "layoutY" : 453
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "var c8_FrioCritica = (msg.temperatura < 20);\r\n\r\nreturn c8_FrioCritica;",
+        "tbelScript" : "var c8_FrioCritica = (msg.temperatura < 20);\r\n\r\nreturn c8_FrioCritica;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c28e54-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Filtro Temperatura Muy Baja",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 727,
+        "layoutY" : 548
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "jsScript" : "var c4_ambienteCritico = (msg.temperatura > 32 || msg.temperatura < 15 || msg.co2 > 2000);\r\n\r\nreturn c4_ambienteCritico;",
+        "tbelScript" : "return msg.humedad > 65;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c28e55-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Filtro Humedad Muy Alta",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 724,
+        "layoutY" : 639
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "jsScript" : "var c4_ambienteCritico = (msg.temperatura > 32 || msg.temperatura < 15 || msg.co2 > 2000);\r\n\r\nreturn c4_ambienteCritico;",
+        "tbelScript" : "return msg.humedad < 35;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c2b560-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Filtro Humedad Muy Baja",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 700,
+        "layoutY" : 731
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "jsScript" : "var c4_ambienteCritico = (msg.temperatura > 32 || msg.temperatura < 15 || msg.co2 > 2000);\r\n\r\nreturn c4_ambienteCritico;",
+        "tbelScript" : "return msg.co2 > 34;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c2b561-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Filtro Co2",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1075,
+        "layoutY" : 353
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "alarmDetailsBuildJs" : "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "alarmDetailsBuildTbel" : "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : false,
+        "alarmType" : "Temperatura Alta",
+        "severity" : "WARNING",
+        "propagate" : false,
+        "relationTypes" : [ ],
+        "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : false,
+        "propagateToTenant" : false,
+        "dynamicSeverity" : false
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c2b562-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Alarma Temperatura Alta",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.action.TbCreateAlarmNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1033,
+        "layoutY" : 453
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "alarmDetailsBuildJs" : "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "alarmDetailsBuildTbel" : "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : false,
+        "alarmType" : "Temperatura Baja",
+        "severity" : "WARNING",
+        "propagate" : false,
+        "relationTypes" : [ ],
+        "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : false,
+        "propagateToTenant" : false,
+        "dynamicSeverity" : false
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c2b563-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Alarma Temperatura Baja",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.action.TbCreateAlarmNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1023,
+        "layoutY" : 548
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "alarmDetailsBuildJs" : "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "alarmDetailsBuildTbel" : "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : false,
+        "alarmType" : "Humedad Alta",
+        "severity" : "WARNING",
+        "propagate" : false,
+        "relationTypes" : [ ],
+        "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : false,
+        "propagateToTenant" : false,
+        "dynamicSeverity" : false
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c2b564-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Alarma Humedad Alta",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.action.TbCreateAlarmNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1024,
+        "layoutY" : 640
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "alarmDetailsBuildJs" : "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "alarmDetailsBuildTbel" : "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : false,
+        "alarmType" : "Humedad Baja",
+        "severity" : "WARNING",
+        "propagate" : false,
+        "relationTypes" : [ ],
+        "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : false,
+        "propagateToTenant" : false,
+        "dynamicSeverity" : false
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c2dc70-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Alarma Humedad Baja",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.action.TbCreateAlarmNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1064,
+        "layoutY" : 731
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "alarmDetailsBuildJs" : "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "alarmDetailsBuildTbel" : "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : false,
+        "alarmType" : "Co2 Alto",
+        "severity" : "WARNING",
+        "propagate" : false,
+        "relationTypes" : [ ],
+        "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : false,
+        "propagateToTenant" : false,
+        "dynamicSeverity" : false
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "01c2dc71-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Alarma Co2 Alto",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.action.TbCreateAlarmNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1095,
+        "layoutY" : 264
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "alarmDetailsBuildJs" : "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "alarmDetailsBuildTbel" : "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : false,
+        "alarmType" : "Grifo Abierto",
+        "severity" : "WARNING",
+        "propagate" : false,
+        "relationTypes" : [ ],
+        "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : false,
+        "propagateToTenant" : false,
+        "dynamicSeverity" : false
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "f68d0780-e5f2-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Alarma Leve Grifo",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.action.TbCreateAlarmNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 671,
+        "layoutY" : 813
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "var bPuerta = (msg.bateria_puerta !== undefined && msg.bateria_puerta !== null && Number(msg.bateria_puerta) < 20);\r\n\r\nreturn bPuerta;",
+        "tbelScript" : "var c7_bateriaCritica = (msg.bateria_pct !== undefined && msg.bateria_pct !== null && Number(msg.bateria_pct) < 15);\r\n\r\nreturn c7_bateriaCritica;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4c937ba0-e5f8-11f1-855e-4d781d6baffc"
+      },
+      "name" : "Filtro Bateria Puerta",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1098,
+        "layoutY" : 813
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "alarmDetailsBuildJs" : "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "alarmDetailsBuildTbel" : "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : false,
+        "alarmType" : "Bateria Puerta Baja",
+        "severity" : "WARNING",
+        "propagate" : false,
+        "relationTypes" : [ ],
+        "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : false,
+        "propagateToTenant" : false,
+        "dynamicSeverity" : false
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4c937ba1-e5f8-11f1-855e-4d781d6baffc"
+      },
+      "name" : "Alarma Bateria Puerta",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.action.TbCreateAlarmNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 649,
+        "layoutY" : 893
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "var bCaidas = (msg.bateria_caidas !== undefined && msg.bateria_caidas !== null && Number(msg.bateria_caidas) < 20);\r\n\r\nreturn bCaidas;",
+        "tbelScript" : "var c7_bateriaCritica = (msg.bateria_pct !== undefined && msg.bateria_pct !== null && Number(msg.bateria_pct) < 15);\r\n\r\nreturn c7_bateriaCritica;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4c93a2b0-e5f8-11f1-855e-4d781d6baffc"
+      },
+      "name" : "Filtro Bateria Caidas",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1135,
+        "layoutY" : 894
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "alarmDetailsBuildJs" : "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "alarmDetailsBuildTbel" : "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : false,
+        "alarmType" : "Bateria Caidas Baja",
+        "severity" : "WARNING",
+        "propagate" : false,
+        "relationTypes" : [ ],
+        "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : false,
+        "propagateToTenant" : false,
+        "dynamicSeverity" : false
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4c93a2b1-e5f8-11f1-855e-4d781d6baffc"
+      },
+      "name" : "Alarma Bateria Caidas",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.action.TbCreateAlarmNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 623,
+        "layoutY" : 970
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "var bPastillero = (msg.bateria_pastillero !== undefined && msg.bateria_pastillero !== null && Number(msg.bateria_pastillero) < 20);\r\n\r\nreturn bPastillero;",
+        "tbelScript" : "var c7_bateriaCritica = (msg.bateria_pct !== undefined && msg.bateria_pct !== null && Number(msg.bateria_pct) < 15);\r\n\r\nreturn c7_bateriaCritica;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4c93a2b2-e5f8-11f1-855e-4d781d6baffc"
+      },
+      "name" : "Filtro Bateria Pastillero",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1181,
+        "layoutY" : 973
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "alarmDetailsBuildJs" : "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "alarmDetailsBuildTbel" : "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : false,
+        "alarmType" : "Bateria Pastillero Baja",
+        "severity" : "WARNING",
+        "propagate" : false,
+        "relationTypes" : [ ],
+        "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : false,
+        "propagateToTenant" : false,
+        "dynamicSeverity" : false
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4c93a2b3-e5f8-11f1-855e-4d781d6baffc"
+      },
+      "name" : "Alarma Bateria Pastillero",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.action.TbCreateAlarmNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 615,
+        "layoutY" : 1048
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "jsScript" : "var c4_ambienteCritico = (msg.temperatura > 32 || msg.temperatura < 15 || msg.co2 > 2000);\r\n\r\nreturn c4_ambienteCritico;",
+        "tbelScript" : "return msg.dosis_restantes < 10;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : false
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "cc1f3aa0-e6af-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Filtro Dosis Restantes",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1186,
+        "layoutY" : 1063
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "alarmDetailsBuildJs" : "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "alarmDetailsBuildTbel" : "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : false,
+        "alarmType" : "Pocas Dosis Restantes",
+        "severity" : "WARNING",
+        "propagate" : false,
+        "relationTypes" : [ ],
+        "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : false,
+        "propagateToTenant" : false,
+        "dynamicSeverity" : false
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "cc1f3aa1-e6af-11f1-9bb3-03babb947b58"
+      },
+      "name" : "Alarma Dosis Restantes",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.action.TbCreateAlarmNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 2251,
+        "layoutY" : 489
+      },
+      "configuration" : {
+        "restEndpointUrlPattern" : "https://api.telegram.org/bot9264097394:AAEWmUrK3niWYLilare8DzPL1xB-y9zue1o/sendMessage",
+        "requestMethod" : "POST",
+        "parseToPlainText" : false,
+        "ignoreRequestBody" : false,
+        "requestBodyTemplate" : null,
+        "enableProxy" : false,
+        "useSystemProxyProperties" : false,
+        "proxyHost" : null,
+        "proxyPort" : 0,
+        "proxyUser" : null,
+        "proxyPassword" : null,
+        "readTimeoutMs" : 0,
+        "maxParallelRequestsCount" : 0,
+        "headers" : {
+          "Content-Type" : "application/json"
+        },
+        "credentials" : {
+          "type" : "anonymous"
+        },
+        "maxInMemoryBufferSizeInKb" : 256,
+        "queryParams" : [ ]
+      },
+      "configurationVersion" : 4,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "62362510-e7f7-11f1-a149-ef0da579dd49"
+      },
+      "name" : "API Telegram",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.rest.TbRestApiCallNode"
+    } ],
+    "ruleChainConnections" : null
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "RULE_CHAIN",
+      "id" : "45acd960-e384-11f1-bab1-0dcd09e3d48b"
+    },
+    "to" : {
+      "entityType" : "RULE_CHAIN",
+      "id" : "01b91870-e5f2-11f1-9bb3-03babb947b58"
+    },
+    "type" : "Uses",
+    "typeGroup" : "COMMON",
+    "version" : 25811989
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}
